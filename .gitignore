@@ -1,0 +1,11 @@
+/target
+/dist
+# never commit local settings or keys
+config.json
+*.key
+key
+.env*
+# agent files stay local
+AGENTS.md
+CLAUDE.md
+.claude/
