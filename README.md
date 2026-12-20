@@ -3,15 +3,18 @@
 Control your Philips Hue lights from the terminal. Fast, local, one small program for Linux, macOS and Windows, written in Rust with [Ratatui](https://ratatui.rs).
 
 ```
-╭ HueTui ──────────────────────────╮╭ Floor lamp · on ─────────────────────────╮
-│ ● All lights                 55% ││ ▸ Brightness                         45% │
-│ ● Kitchen                    75% ││ ━━━━━━━━━━━━━━━━━█────────────────────── │
-│   ● Counter                  90% ││   White tone                           – │
-│   ○ Table                    off ││ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │
-│ ● Living room                49% ││   Colour                             26° │
-│   ● Ceiling                  72% ││ ━━━█━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │
-│   ● Floor lamp               45% ││   Saturation                         85% │
-│   ● TV light                 30% ││ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━█━━━━━━ │
+  HueTui                                                       All off   ?   ×
+╭──────────────────────────────────╮╭ Floor lamp ──────────────────────────────╮
+│   All lights             55% ━━● ││   On     Off                             │
+│                                  ││                                          │
+│ ▾ Kitchen                75% ━━● ││ ▸ Brightness                         45% │
+│     Counter              90% ━━● ││  −  ██████████████┃░░░░░░░░░░░░░░░░░  +  │
+│     Table                    ●━━ ││   Colour                             28° │
+│                                  ││  −  ██┃█████████████████████████████  +  │
+│ ▾ Living room            49% ━━● ││                                          │
+│     Ceiling              72% ━━● ││ ██ ██ ██ ██ ██ ██ ██ ██ ██ ██ ██         │
+│▌    Floor lamp           45% ━━● ││ Scenes                                   │
+│     TV light             30% ━━● ││    Bright     Nightlight      Relax      │
 ╰──────────────────────────────────╯╰──────────────────────────────────────────╯
 ```
 
@@ -43,6 +46,10 @@ The first time, HueTui finds your bridge and asks you to press its button. That 
 
 On another computer, install and press the button again: every device gets its own key.
 
+## Mouse
+
+Everything can be clicked: the switch and the small brightness bar of each lamp, the sliders with their − and +, the colours, the scenes and the buttons. Drag a slider or scroll over it. A right click on a lamp switches it. `▾` hides the lamps of a room.
+
 ## Keys
 
 | Key | |
@@ -52,11 +59,11 @@ On another computer, install and press the button again: every device gets its o
 | `←` `→` | move the slider, with `shift` in fine steps |
 | `tab` | next slider |
 | `1` … `9`, `0` | brightness 10 … 90, 100% |
+| `c` | next colour, with `shift` back |
 | `s` | scenes |
+| `f` | hide or show the lamps of a room |
 | `a` | all lights on or off |
 | `?` | help |
-
-The mouse works too: click, drag, scroll.
 
 ## Commands
 
