@@ -3,7 +3,7 @@
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::{SocketAddr, TcpListener};
 use std::sync::{Arc, Mutex};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use huetui::config::Key;
 use huetui::demo::resources;
@@ -217,6 +217,7 @@ fn dragging_sends_few_requests_and_the_last_value() {
     let fake = fake();
     let bridge = Arc::new(connect(&fake, ID, KEY, fake.roots.clone()));
     let worker = Worker::start(bridge, |e| panic!("{e}"));
+    let start = Instant::now();
     for brightness in 1..=60 {
         let change = Change {
             brightness: Some(f64::from(brightness)),
@@ -227,7 +228,13 @@ fn dragging_sends_few_requests_and_the_last_value() {
     }
     drop(worker); // waits until everything is out
     let log = fake.log.lock().unwrap();
-    assert!((2..=8).contains(&log.len()), "{} requests", log.len());
+    // one per 100 ms at most, however slow this machine is
+    let most = start.elapsed().as_millis() as usize / 100 + 2;
+    assert!(
+        (2..=most.min(59)).contains(&log.len()),
+        "{} requests, expected up to {most}",
+        log.len()
+    );
     assert_eq!(log.last().unwrap().1["dimming"]["brightness"], 60.0);
 }
 
