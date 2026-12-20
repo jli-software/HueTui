@@ -1,92 +1,105 @@
-# HueTui
+<p align="center"><img src="assets/banner.png" alt="HueTui – your Hue lights, in the terminal" width="100%"></p>
 
-Control your Philips Hue lights from the terminal. Fast, local, one small program for Linux, macOS and Windows, written in Rust with [Ratatui](https://ratatui.rs).
+<p align="center">
+  <a href="https://github.com/jli-software/HueTui/releases/latest"><img src="https://img.shields.io/github/v/release/jli-software/HueTui?color=ff8a3d" alt="Release"></a>
+  <a href="https://github.com/jli-software/HueTui/actions/workflows/ci.yml"><img src="https://github.com/jli-software/HueTui/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-7a3cff" alt="MIT license"></a>
+</p>
 
-```
-  HueTui                                                       All off   ?   ×
-╭──────────────────────────────────╮╭ Floor lamp ──────────────────────────────╮
-│   All lights             55% ━━● ││   On     Off                             │
-│                                  ││                                          │
-│ ▾ Kitchen                75% ━━● ││ ▸ Brightness                         45% │
-│     Counter              90% ━━● ││  −  ██████████████┃░░░░░░░░░░░░░░░░░  +  │
-│     Table                    ●━━ ││   Colour                             28° │
-│                                  ││  −  ██┃█████████████████████████████  +  │
-│ ▾ Living room            49% ━━● ││                                          │
-│     Ceiling              72% ━━● ││ ██ ██ ██ ██ ██ ██ ██ ██ ██ ██ ██         │
-│▌    Floor lamp           45% ━━● ││ Scenes                                   │
-│     TV light             30% ━━● ││    Bright     Nightlight      Relax      │
-╰──────────────────────────────────╯╰──────────────────────────────────────────╯
-```
+Control your Philips Hue lights with mouse or keyboard. Fast, local, no cloud, no account. One small program for Linux, macOS and Windows.
+
+<p align="center"><img src="assets/screenshot.png" alt="Rooms and lights on the left, sliders, colours and scenes on the right" width="820"></p>
 
 ## Install
 
-Linux and macOS:
+**Linux**
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/jli-software/HueTui/main/install.sh | sh
 ```
 
-Windows (PowerShell):
+**macOS**
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/jli-software/HueTui/main/install.sh | sh
+```
+
+**Windows** (PowerShell)
 
 ```powershell
 irm https://raw.githubusercontent.com/jli-software/HueTui/main/install.ps1 | iex
 ```
 
-Or with Rust: `cargo install --locked --git https://github.com/jli-software/HueTui`
+No admin rights needed. Run the same line again to update.
 
-No admin rights needed. The installer checks the SHA-256 sum of the download, adds its folder to your `PATH` and offers to connect your bridge. To update, run it again.
+## Set up
 
-## Start
+1. Say yes when the installer offers to connect your bridge.
+2. Press the round button on the bridge.
+3. Start `huetui`.
 
-```sh
-huetui
-```
+That is all. The bridge creates the key itself, nothing to look up or type in. Every computer gets its own key.
 
-The first time, HueTui finds your bridge and asks you to press its button. That is all: the bridge creates the key itself, nothing to look up or type in. No bridge at hand? Try `huetui --demo`.
+Just curious? `huetui --demo` works without a bridge.
 
-On another computer, install and press the button again: every device gets its own key.
+## Use
 
-## Mouse
+<p align="center">
+  <img src="assets/colour.png" alt="A lamp in violet with its scenes" width="49%">
+  <img src="assets/white.png" alt="A whole room in warm white" width="49%">
+</p>
 
-Everything can be clicked: the switch and the small brightness bar of each lamp, the sliders with their − and +, the colours, the scenes and the buttons. Drag a slider or scroll over it. A right click on a lamp switches it. `▾` hides the lamps of a room.
-
-## Keys
+**Mouse:** click, drag or scroll anything. A right click switches a light.
 
 | Key | |
 |---|---|
 | `↑` `↓` | choose a room or light |
 | `space` | on or off |
-| `←` `→` | move the slider, with `shift` in fine steps |
-| `tab` | next slider |
+| `←` `→` | move the slider, `tab` for the next one |
 | `1` … `9`, `0` | brightness 10 … 90, 100% |
-| `c` | next colour, with `shift` back |
+| `c` | next colour |
 | `s` | scenes |
-| `f` | hide or show the lamps of a room |
-| `a` | all lights on or off |
-| `?` | help |
+| `?` | all keys |
 
-## Commands
+**Commands**, for scripts and shortcuts:
 
 ```sh
-huetui list                  # add --json for scripts
 huetui toggle Kitchen
-huetui off all
 huetui set "Floor lamp" 40% warm
 huetui set Desk "#ff8800"
 huetui scene Bedroom Relax
-huetui forget                # remove key and settings from this device
+huetui off all
+huetui list --json
 ```
 
-Part of a name is enough if it is unique.
+<details>
+<summary><b>Security</b></summary>
 
-## Security
+- **Local only.** HueTui talks to the bridge in your network and nothing else. No telemetry.
+- **Checked connection.** HTTPS only. The bridge must show a certificate issued by Signify for exactly the bridge you paired with, otherwise the key is never sent.
+- **Key in the system keychain.** If there is none, HueTui asks before using a file that only you can read.
+- **Checked download.** The installer compares the SHA-256 sum. It adds one line for the `PATH` to your shell settings; `HUETUI_NO_PATH=1` prevents that on Linux and macOS.
+- `huetui forget` removes key and settings from the computer.
 
-- **Local only.** HueTui talks to your bridge in your network. No cloud, no account, no telemetry.
-- **Checked connection.** HTTPS only. The bridge must show a certificate issued by Signify for exactly the bridge you paired with, otherwise HueTui refuses to connect and never sends the key.
-- **Key in the keychain.** Secret Service on Linux, Keychain on macOS, Credential Manager on Windows. If there is none, HueTui asks before using a file that only you can read.
+</details>
 
-A bridge with an old self-signed certificate is refused: update it in the Hue app first. The round first-generation bridge is not supported.
+<details>
+<summary><b>Troubleshooting</b></summary>
 
-## License
+- **Bridge not found?** `huetui pair --ip <address>`. The Hue app shows the address in the bridge settings.
+- **Certificate refused?** Update the bridge in the Hue app.
+- The round first-generation bridge is not supported.
 
-[MIT](LICENSE). Not affiliated with Signify. Philips Hue is a trademark of Koninklijke Philips N.V.
+</details>
+
+## Open source
+
+[MIT licensed](LICENSE), written in Rust with [Ratatui](https://ratatui.rs). Build it yourself:
+
+```sh
+cargo install --locked --git https://github.com/jli-software/HueTui
+```
+
+Issues and pull requests are welcome.
+
+<sub>Not affiliated with Signify. Philips Hue is a trademark of Koninklijke Philips N.V.</sub>
