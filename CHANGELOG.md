@@ -1,6 +1,10 @@
 # Changelog
 
-## [0.1.0] - unreleased
+## [Unreleased]
+
+- The installers connect the bridge right away and, on Linux and macOS, add huetui to the `PATH`
+
+## [0.1.0] - 2026-12-20
 
 First release.
 

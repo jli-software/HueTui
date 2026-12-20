@@ -34,7 +34,7 @@ irm https://raw.githubusercontent.com/jli-software/HueTui/main/install.ps1 | iex
 
 Or with Rust: `cargo install --locked --git https://github.com/jli-software/HueTui`
 
-The installers check the SHA-256 sum of the download. To update, run them again.
+No admin rights needed. The installer checks the SHA-256 sum of the download, adds its folder to your `PATH` and offers to connect your bridge. To update, run it again.
 
 ## Start
 
@@ -42,7 +42,7 @@ The installers check the SHA-256 sum of the download. To update, run them again.
 huetui
 ```
 
-The first time, HueTui finds your bridge and asks you to press its button. That is all. No bridge at hand? Try `huetui --demo`.
+The first time, HueTui finds your bridge and asks you to press its button. That is all: the bridge creates the key itself, nothing to look up or type in. No bridge at hand? Try `huetui --demo`.
 
 On another computer, install and press the button again: every device gets its own key.
 

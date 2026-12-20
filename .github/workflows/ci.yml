@@ -24,6 +24,29 @@ jobs:
       - run: cargo clippy --locked --all-targets -- -D warnings
       - run: cargo test --locked
 
+  installer:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: runner.os != 'Windows'
+        run: |
+          cat install.sh | SHELL=/bin/zsh sh
+          grep -F .local/bin ~/.zshrc || echo "$PATH" | grep -F "$HOME/.local/bin"
+          ~/.local/bin/huetui --demo list
+      - if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          Get-Content install.ps1 -Raw | Invoke-Expression
+          huetui --demo list
+          if ($LASTEXITCODE -ne 0) { throw 'huetui does not start' }
+
   security:
     runs-on: ubuntu-latest
     steps:

@@ -32,6 +32,7 @@ try {
 
     New-Item -ItemType Directory -Path $dir -Force | Out-Null
     $target = Join-Path $dir 'huetui.exe'
+    $first = -not (Test-Path $target)
     Get-ChildItem $dir -Filter 'huetui.exe.*.old' | Remove-Item -Force -ErrorAction SilentlyContinue
     if (Test-Path $target) {
         # a running exe cannot be overwritten, but renamed
@@ -49,4 +50,10 @@ if (($userPath -split ';') -notcontains $dir) {
     [Environment]::SetEnvironmentVariable('Path', ((@($userPath, $dir) | Where-Object { $_ }) -join ';'), 'User')
 }
 if (($env:Path -split ';') -notcontains $dir) { $env:Path = "$env:Path;$dir" }
+if ($first -and [Environment]::UserInteractive -and -not [Console]::IsInputRedirected) {
+    if ((Read-Host 'Connect your Hue Bridge now? [Y/n]') -notmatch '^\s*n') {
+        & $target pair
+        if ($LASTEXITCODE -ne 0) { Write-Host 'Not connected yet. Try again with: huetui pair' }
+    }
+}
 Write-Host 'Start with: huetui'
